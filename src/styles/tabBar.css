@@ -1,0 +1,84 @@
+/* ============================================================
+   tabBar.css
+   ============================================================ */
+
+.tab-bar {
+  display: flex;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-base);
+  overflow-x: auto;
+  flex-shrink: 0;
+  height: var(--tabbar-height);
+}
+
+.tab-bar::-webkit-scrollbar {
+  height: 0;
+}
+
+/* ── 탭 아이템 ── */
+.tab-bar__tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  cursor: pointer;
+  font-size: var(--font-size-ui);
+  background: transparent;
+  border: none;
+  border-top: 1px solid transparent;
+  border-right: 1px solid var(--border-panel);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 0;
+  height: 100%;
+  font-family: var(--font-code);
+  transition: background 0.1s, color 0.1s;
+  flex-shrink: 0;
+}
+
+.tab-bar__tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tab-bar__tab--active {
+  background: var(--bg-base);
+  border-top-color: var(--accent-blue);
+  color: var(--text-white);
+}
+
+.tab-bar__tab--active:hover {
+  background: var(--bg-base);
+}
+
+/* ── 탭 내부 요소 ── */
+.tab-bar__ext-icon {
+  font-size: 11px;
+}
+
+.tab-bar__modified {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.tab-bar__close {
+  margin-left: 2px;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: #666;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: color 0.1s;
+}
+
+.tab-bar__close:hover {
+  color: var(--text-white);
+}

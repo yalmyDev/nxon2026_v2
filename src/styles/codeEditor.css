@@ -1,0 +1,130 @@
+/* ============================================================
+   codeEditor.css
+   ============================================================ */
+
+.code-editor {
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg-base);
+  display: flex;
+  font-family: var(--font-code);
+  font-size: 14px;
+  line-height: var(--line-height-code);
+}
+
+/* ── 줄 번호 ── */
+.code-editor__gutter {
+  min-width: 48px;
+  background: var(--bg-base);
+  text-align: right;
+  padding: 16px 12px 16px 0;
+  color: var(--token-lineno);
+  user-select: none;
+  border-right: 1px solid #2a2a2a;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.code-editor__lineno {
+  display: block;
+  line-height: var(--line-height-code);
+  font-size: 13px;
+}
+
+/* ── 편집 영역 (highlight + textarea 겹침) ── */
+.code-editor__pane {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* syntax highlight 오버레이 (뒤에 깔림) */
+.code-editor__highlight {
+  position: absolute;
+  inset: 0;
+  padding: 16px 0 16px 16px;
+  overflow: auto;
+  pointer-events: none;
+  white-space: pre;
+  word-break: normal;
+  color: var(--token-default);
+}
+
+.code-editor__line {
+  display: block;
+  line-height: var(--line-height-code);
+  white-space: pre;
+}
+
+/* 투명 textarea (위에 올라옴) */
+.code-editor__textarea {
+  position: absolute;
+  inset: 0;
+  padding: 16px 0 16px 16px;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: transparent;          /* 텍스트는 highlight가 보여줌 */
+  caret-color: #fff;           /* 커서만 보임 */
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-code);
+  font-size: 14px;
+  line-height: var(--line-height-code);
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+  -moz-tab-size: 2;
+}
+
+.code-editor__textarea::selection {
+  background: rgba(0, 120, 212, 0.35);
+  color: transparent;
+}
+
+/* ── 빈 상태 / 웰컴 화면 ── */
+.code-editor--empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-base);
+}
+
+.code-editor__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.4;
+}
+
+.code-editor__welcome-icon {
+  font-size: 48px;
+}
+
+.code-editor__welcome-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+}
+
+.code-editor__welcome-sub {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+}
+
+/* ── 토큰 색상 ── */
+.token-keyword { color: var(--token-keyword); }
+.token-string  { color: var(--token-string);  }
+.token-comment { color: var(--token-comment); }
+.token-func    { color: var(--token-func);    }
+.token-type    { color: var(--token-type);    }
+.token-default { color: var(--token-default); }
+

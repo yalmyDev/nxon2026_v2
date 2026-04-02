@@ -1,0 +1,411 @@
+/* ============================================================
+   chatPanel.css
+   ============================================================ */
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-base);
+  width: 100%;          /* 부모(App.tsx의 wrapper div)가 너비 결정 */
+  border-left: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+/* ── 헤더 ── */
+.chat-panel__header {
+  padding: 10px 14px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chat-panel__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  box-shadow: 0 0 6px var(--accent-teal);
+  flex-shrink: 0;
+}
+
+.chat-panel__title {
+  font-size: var(--font-size-ui);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.chat-panel__model {
+  font-size: var(--font-size-xs);
+  color: #666;
+  font-family: var(--font-ui);
+  margin-left: 4px;
+}
+
+.chat-panel__spacer {
+  flex: 1;
+}
+
+.chat-panel__clear-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: color 0.1s, background 0.1s;
+}
+
+.chat-panel__clear-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* ── 메시지 목록 ── */
+.chat-panel__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── 개별 메시지 래퍼 ── */
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: fadeIn 0.2s ease;
+}
+
+.chat-msg--user {
+  align-items: flex-end;
+}
+
+.chat-msg--assistant {
+  align-items: flex-start;
+}
+
+/* ── 메시지 메타 (이름 + 시간) ── */
+.chat-msg__meta {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+}
+
+/* ── 말풍선 ── */
+.chat-msg__bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  font-size: var(--font-size-ui);
+  font-family: var(--font-code);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-msg--user .chat-msg__bubble {
+  background: var(--bg-chat-user);
+  color: #e0e0e0;
+  border-radius: 12px 12px 2px 12px;
+}
+
+.chat-msg--assistant .chat-msg__bubble {
+  background: var(--bg-chat-ai);
+  color: #e0e0e0;
+  border: 1px solid var(--border-chat-ai);
+  border-radius: 12px 12px 12px 2px;
+}
+
+/* ── 로딩 점 ── */
+.chat-panel__loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-panel__loading-meta {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+}
+
+.chat-panel__dots {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--bg-chat-ai);
+  border-radius: 12px;
+}
+
+.chat-panel__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+}
+
+/* ── 입력 영역 ── */
+.chat-panel__input-area {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-sidebar);
+  flex-shrink: 0;
+}
+
+.chat-panel__input-box {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-input);
+  border-radius: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-input);
+  transition: border-color 0.15s;
+}
+
+.chat-panel__input-box:focus-within {
+  border-color: var(--accent-blue);
+}
+
+.chat-panel__textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: var(--font-size-ui);
+  resize: none;
+  font-family: var(--font-code);
+  line-height: 1.5;
+}
+
+.chat-panel__send-btn {
+  background: var(--accent-blue);
+  border: none;
+  border-radius: 4px;
+  color: var(--text-white);
+  padding: 4px 10px;
+  font-size: 16px;
+  align-self: flex-end;
+  transition: background 0.15s;
+}
+
+.chat-panel__send-btn:hover {
+  background: #1a8fe3;
+}
+
+.chat-panel__hint {
+  margin-top: 6px;
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+}
+
+/* ── 프롬프트 선택 바 ── */
+.chat-panel__prompt-bar {
+  position: relative;
+  padding: 6px 10px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.chat-panel__prompt-selector {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  text-align: left;
+}
+
+.chat-panel__prompt-selector:hover {
+  border-color: var(--accent-blue);
+}
+
+.chat-panel__prompt-selector-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.chat-panel__prompt-selector-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  flex-shrink: 0;
+}
+
+.chat-panel__prompt-selector-role {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.chat-panel__prompt-selector-arrow {
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ── 드롭다운 목록 ── */
+.chat-panel__prompt-dropdown {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 10px;
+  right: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  overflow: hidden;
+  animation: fadeIn 0.1s ease;
+}
+
+.chat-panel__prompt-dropdown-empty {
+  padding: 12px;
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  text-align: center;
+}
+
+.chat-panel__prompt-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.chat-panel__prompt-option:last-child {
+  border-bottom: none;
+}
+
+.chat-panel__prompt-option:hover {
+  background: var(--bg-hover);
+}
+
+.chat-panel__prompt-option--active {
+  background: rgba(0, 120, 212, 0.08);
+}
+
+.chat-panel__prompt-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-panel__prompt-option-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+}
+
+.chat-panel__prompt-option-check {
+  font-size: var(--font-size-sm);
+  color: var(--accent-teal);
+  font-weight: 700;
+}
+
+.chat-panel__prompt-option-role {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+}
+
+/* ── 새 채팅 버튼 ── */
+.chat-panel__new-chat-btn {
+  background: none;
+  border: 1px solid var(--border-input);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.chat-panel__new-chat-btn:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+/* ── 세션 제목 ── */
+.chat-panel__session-title {
+  padding: 5px 14px;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── 세션 없을 때 안내 ── */
+.chat-panel__no-session {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-panel__no-session-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+}
+
+.chat-panel__no-session-msg div:first-child {
+  font-size: 32px;
+  opacity: 0.4;
+}
+
+.chat-panel__no-session-btn {
+  background: var(--accent-blue);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  padding: 6px 16px;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 4px;
+}
+
+.chat-panel__no-session-btn:hover {
+  background: #1a8fe3;
+}

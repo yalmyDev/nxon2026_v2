@@ -1,0 +1,145 @@
+/* ============================================================
+   terminal.css
+   ============================================================ */
+
+.terminal {
+  background: var(--bg-terminal);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-code);
+  font-size: var(--font-size-ui);
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-subtle);
+  min-height: 0;
+  transition: height 0.15s ease;
+}
+
+/* 닫힌 상태: 탭 헤더만 보임 */
+.terminal--closed {
+  height: auto !important;
+}
+
+/* ── 드래그 핸들 (상단 리사이즈 바) ── */
+.terminal__resize-handle {
+  height: 5px;
+  cursor: row-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.terminal__resize-handle:hover {
+  background: var(--accent-blue);
+}
+
+.terminal__resize-dots {
+  width: 32px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--border-subtle);
+  pointer-events: none;
+  transition: background 0.15s;
+}
+
+.terminal__resize-handle:hover .terminal__resize-dots {
+  background: #fff;
+}
+
+/* ── 탭 헤더 ── */
+.terminal__tabs {
+  padding: 4px 12px;
+  background: var(--bg-sidebar);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-base);
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.terminal__tab {
+  cursor: pointer;
+  padding-bottom: 2px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  font-size: var(--font-size-xs);
+  font-family: var(--font-ui);
+  transition: color 0.1s;
+}
+
+.terminal__tab:hover { color: var(--text-primary); }
+
+.terminal__tab--active {
+  color: var(--accent-blue);
+  border-bottom: 1px solid var(--accent-blue);
+}
+
+.terminal__tab-spacer { flex: 1; }
+
+.terminal__tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: var(--font-size-ui);
+  padding: 0 4px;
+  font-family: var(--font-ui);
+  border-radius: 3px;
+  transition: color 0.1s, background 0.1s;
+}
+
+.terminal__tab-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* 토글 버튼 강조 */
+.terminal__toggle-btn {
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 6px;
+}
+
+/* ── 로그 출력 ── */
+.terminal__output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+}
+
+.terminal__line            { line-height: 20px; }
+.terminal__line--cmd       { color: var(--text-primary); }
+.terminal__line--info      { color: #9cdcfe; }
+.terminal__line--success   { color: var(--accent-teal); }
+.terminal__line--error     { color: var(--accent-red); }
+
+/* ── 입력줄 ── */
+.terminal__input-row {
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.terminal__prompt {
+  color: var(--accent-blue);
+  margin-right: 8px;
+  user-select: none;
+}
+
+.terminal__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: var(--font-size-ui);
+  font-family: var(--font-code);
+}
+

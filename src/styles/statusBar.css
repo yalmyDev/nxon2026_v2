@@ -1,0 +1,44 @@
+/* ============================================================
+   statusBar.css
+   ============================================================ */
+
+.status-bar {
+  height: var(--statusbar-height);
+  background: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 16px;
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-ui);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.status-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 2px;
+  transition: background 0.1s;
+}
+
+.status-bar__item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.status-bar__spacer {
+  flex: 1;
+}
+
+.status-bar__ai-badge {
+  background: var(--accent-teal);
+  color: var(--bg-base);
+  padding: 0 8px;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}

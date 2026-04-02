@@ -1,0 +1,73 @@
+/* ============================================================
+   activityBar.css
+   ============================================================ */
+
+.activity-bar {
+  width: var(--activity-width);
+  background: var(--bg-activity);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  gap: 2px;
+  border-right: 1px solid var(--border-panel);
+  flex-shrink: 0;
+}
+
+.activity-bar__spacer {
+  flex: 1;
+}
+
+/* ── 개별 아이콘 버튼 ── */
+.activity-bar__btn {
+  position: relative;
+  width: var(--activity-width);
+  height: var(--activity-width);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.activity-bar__btn:hover {
+  color: var(--text-primary);
+}
+
+.activity-bar__btn--active {
+  color: var(--text-white);
+  border-left-color: var(--accent-blue);
+}
+
+/* AI 온라인 인디케이터 */
+.activity-bar__badge {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  box-shadow: 0 0 6px var(--accent-teal);
+}
+
+/* ── 하단 설정 버튼 ── */
+.activity-bar__settings {
+  width: var(--activity-width);
+  height: var(--activity-width);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  transition: color 0.15s;
+}
+
+.activity-bar__settings:hover {
+  color: var(--text-primary);
+}
